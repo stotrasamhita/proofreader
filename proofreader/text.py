@@ -32,6 +32,8 @@ WORD_RE = re.compile(f'[{_WORD_CHARS}]+')
 
 _SVARA_RE = re.compile('[\u0951-\u0954\u1CD0-\u1CFF\uA8E0-\uA8F1]')
 _ZW_RE = re.compile('[\u200C\u200D]')
+# The Taittirīya anusvāra before an ūṣman (ꣳ, ꣴ) is the classical anusvāra.
+_VEDIC_ANUSVARA_RE = re.compile('[\uA8F3\uA8F4]')
 
 # A nasal consonant + virama before a stop of its own class is spelled
 # interchangeably with anusvara (शङ्कर / शंकर). Keys collapse both to anusvara
@@ -63,6 +65,7 @@ def clean(word):
 def key(word):
     """Canonical form used for all lexicon and n-gram lookups."""
     word = clean(word).replace('ऽ', '')
+    word = _VEDIC_ANUSVARA_RE.sub('ं', word)      # सꣳशान्तः / संशान्तः
     if word.endswith('म्'):            # वधम् / वधं: same word, house style differs
         word = word[:-2] + 'ं'
     return _PARASAVARNA_RE.sub('ं', word)
@@ -141,6 +144,7 @@ _DROP_ARG_RE = re.compile(r'\\(?:%s)\*?(?:\[[^\]]*\])?(?:\{[^{}]*\})*' % '|'.joi
 
 def clean_tex_fragment(s):
     """Reduce a TeX fragment to its visible text."""
+    s = s.replace('\\-', '').replace('\\mbox{}', '')   # inside a word: hyphenation point, र्श kerning
     s = _DROP_ARG_RE.sub(' ', s)
     s = re.sub(r'\\[A-Za-z]+\*?(?:\[[^\]]*\])?', ' ', s)
     s = re.sub(r'\\.', ' ', s)

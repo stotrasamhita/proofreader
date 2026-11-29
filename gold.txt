@@ -40,3 +40,10 @@ puja-vidhanam/kathas/ekadashi/padma-puranam/chapters/65-parama.tex
 puja-vidhanam/kathas/ekadashi/padma-puranam/chapters/70-shravana-dvadashi.tex
 gita/mahatmyam-padma-puranam.tex
 
+# Vedic texts (vedamantra-book), read without svaras; ꣳ/ꣴ keyed as ं. Added 2026-11-29 at the editor's request:
+# the Āraṇyaka praśnas (with the Kāṭhaka), the Brāhmaṇa aṣṭakas, Taittirīya Saṃhitā 1.1-6.1 (per-praśna files only;
+# the Kandam-N and Kandas master files hold the same text).
+vedamantra-book/aranyakas/*.tex
+vedamantra-book/ashtakas/*.tex
+vedamantra-book/kandas/TaittiriyaSamhita-[1-5]-[1-8].tex
+vedamantra-book/kandas/TaittiriyaSamhita-6-1.tex
